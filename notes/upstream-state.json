@@ -3,8 +3,8 @@
   "generated_by": "scripts/upstream_state.py",
   "generated_from": {
     "repo": "TensorLink-AI/cascade",
-    "revision": "40e2c34f",
-    "revision_date": "2026-11-23",
+    "revision": "533a565a",
+    "revision_date": "2026-12-11",
     "chain_schema_version": 1
   },
   "keys": {
@@ -77,7 +77,6 @@
     "round.commit_floor_block": 8622922,
     "round.one_submission_per_hotkey": true,
     "round.dedup_mode": "enforce",
-    "round.dedup_probe_mode": "shadow",
     "training.base_arch": "toto2",
     "training.arch_preset": "toto2-4m",
     "training.target_train_hours": 3.0,
@@ -106,7 +105,6 @@
     "scoring.dethrone_cp": 1,
     "scoring.gift_gate_mode": "off",
     "scoring.gift_gate_tolerance": 0.03,
-    "scoring.init_gate_mode": "shadow",
     "scoring.margin_mode": "level",
     "scoring.reward_prior_kings": 4,
     "scoring.king_decay": 0.5,
@@ -115,7 +113,10 @@
     "scoring.cascade_top_k": 3,
     "scoring.cascade_quality_epsilon": 0.05
   },
-  "missing_keys": [],
+  "missing_keys": [
+    "round.dedup_probe_mode",
+    "scoring.init_gate_mode"
+  ],
   "untracked_keys": [
     "eval.bench_hold_max_hours",
     "eval.bench_paired",
@@ -161,8 +162,6 @@
     "round.dedup_max_text_mb",
     "round.dedup_max_tokens",
     "round.dedup_phase_seconds",
-    "round.dedup_probe_budget_seconds",
-    "round.dedup_probe_series",
     "round.detached_dispatch",
     "round.dispatch_poll_seconds",
     "round.dispatch_reattach_grace_seconds",
@@ -191,6 +190,7 @@
     "round.funded_ready_timeout_seconds",
     "round.funded_robot_duration_days",
     "round.funded_sku_per_leg",
+    "round.funded_sku_wall_measured_image",
     "round.genesis_generator_ref",
     "round.heat_guard_factor",
     "round.heat_guard_floor_seconds",
@@ -224,6 +224,7 @@
     "scoring.forfeit_successor_hotkey",
     "scoring.gift_gate_min_configs",
     "scoring.increment_from_block",
+    "scoring.init_gate_retired_from_block",
     "scoring.king_resync_max_blocks",
     "scoring.margin_activation_block",
     "scoring.margin_increment_floor",
@@ -236,6 +237,8 @@
     "scoring.win_margin_end_v2",
     "scoring.win_margin_start_prev",
     "scoring.win_margin_start_v2",
+    "static_guard.packed_sources",
+    "static_guard.packed_sources_from_block",
     "subnet.description",
     "subnet.name",
     "training.accepted_fields",
@@ -248,6 +251,8 @@
     "training.batch_denomination",
     "training.batch_size",
     "training.budget_denomination",
+    "training.budget_denomination_after",
+    "training.budget_denomination_after_block",
     "training.cpm_c_max",
     "training.cpm_p_max",
     "training.d_ff",
@@ -691,6 +696,30 @@
       "status": "accepted",
       "date": "2026-11-20",
       "title": "Post-gate kings keep their recorded crowning block as the tenure anchor ([scoring] crowning_anchor_from_block, release-then-activate)"
+    },
+    {
+      "id": "DEC-CA-0073",
+      "status": "accepted",
+      "date": "2026-11-24",
+      "title": "MarketCast (lane C) pays in full for a gain-scaled duration (5 to 20 days), then the slot ends"
+    },
+    {
+      "id": "DEC-CA-0074",
+      "status": "accepted",
+      "date": "2026-11-24",
+      "title": "MarketCast: a verdict within 13 h, every horizon judged on windows drawn from the embargo by the round block hash"
+    },
+    {
+      "id": "DEC-CA-0075",
+      "status": "proposed",
+      "date": "2026-11-24",
+      "title": "Lane C competitions are declarative specs over a standard pool; tests, pay curves, embargo and the contamination hash set are overlay choices"
+    },
+    {
+      "id": "DEC-CA-0076",
+      "status": "accepted",
+      "date": "2026-11-24",
+      "title": "Lane D: the house is the genesis bar only; no house retake, no second bar, no burn while no miner king exists"
     },
     {
       "id": "NOTE-ca-operational-invariants",
